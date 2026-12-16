@@ -44,6 +44,23 @@ public class Grid
     public int Height { get; }
 
     /// <summary>
+    /// Every position in the grid, in reading order: row by row from the top left.
+    /// </summary>
+    public IEnumerable<Point> Points
+    {
+        get
+        {
+            for (var y = 0; y < Height; y++)
+            {
+                for (var x = 0; x < Width; x++)
+                {
+                    yield return new Point(x, y);
+                }
+            }
+        }
+    }
+
+    /// <summary>
     /// The character at a position. Use <see cref="Contains"/> first when the position may be outside the grid.
     /// </summary>
     /// <param name="point">The position.</param>
@@ -101,16 +118,6 @@ public class Grid
     /// <returns>The positions of all matches, empty if there are none.</returns>
     public List<Point> FindAll(char value)
     {
-        List<Point> found = [];
-
-        for (var y = 0; y < Height; y++)
-        {
-            for (var x = 0; x < Width; x++)
-            {
-                if (_cells[y, x] == value) found.Add(new Point(x, y));
-            }
-        }
-
-        return found;
+        return [.. Points.Where(point => this[point] == value)];
     }
 }

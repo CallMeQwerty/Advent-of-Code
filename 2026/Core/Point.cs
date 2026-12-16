@@ -25,6 +25,13 @@ public readonly record struct Point(int X, int Y)
     public static Point operator -(Point a, Point b) => new(a.X - b.X, a.Y - b.Y);
 
     /// <summary>
+    /// The opposite step, e.g. <c>-Direction.Up</c> is <c>Direction.Down</c>.
+    /// </summary>
+    /// <param name="point">The step to turn around.</param>
+    /// <returns>The step with both coordinates negated.</returns>
+    public static Point operator -(Point point) => new(-point.X, -point.Y);
+
+    /// <summary>
     /// Writes the point as (X, Y), e.g. for debug output.
     /// </summary>
     /// <returns>The point as text.</returns>
